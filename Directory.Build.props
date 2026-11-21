@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Product>Unlocked Hideout Lights</Product>
+    <Version>1.0.0</Version>
+    <Authors>Tosox</Authors>
+    <Company>https://github.com/Tosox/SPT-UnlockedHideoutLights</Company>
+    <Copyright>Copyright © Tosox 2026</Copyright>
+    <ModFolder>Tosox.UnlockedHideoutLights</ModFolder>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+  </PropertyGroup>
+  <Import Project="Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+</Project>
