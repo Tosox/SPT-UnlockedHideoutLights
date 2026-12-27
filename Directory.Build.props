@@ -6,6 +6,7 @@
     <Company>https://github.com/Tosox/SPT-UnlockedHideoutLights</Company>
     <Copyright>Copyright © Tosox 2026</Copyright>
     <ModFolder>Tosox.UnlockedHideoutLights</ModFolder>
+    <ModGuid>de.tosox.unlockedhideoutlights</ModGuid>
   </PropertyGroup>
 
   <PropertyGroup>
