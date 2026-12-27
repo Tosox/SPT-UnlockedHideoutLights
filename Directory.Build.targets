@@ -38,7 +38,7 @@ namespace $(RootNamespace)
   </Target>
 
   <Target Name="Deploy" DependsOnTargets="Build;_ResolveModLayout">
-    <Error Condition="!Exists('$(SPTPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll')" Text="SPTPath '$(SPTPath)' is not an SPT 4.1 installation. Set it in Directory.Build.local.props." />
+    <Error Condition="!Exists('$(SPTPath)\BepInEx\interop\Assembly-CSharp.dll')" Text="SPTPath '$(SPTPath)' is not an SPT 5.0 installation that was started once. Set it in Directory.Build.local.props." />
 
     <PropertyGroup>
       <_ModDir>$([MSBuild]::NormalizeDirectory('$(SPTPath)', '$(_ModLayout)'))</_ModDir>

@@ -1,9 +1,8 @@
 using EFT;
 using EFT.Hideout;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
-using UnityEngine;
 
 namespace Tosox.UnlockedHideoutLights.Patches
 {
@@ -31,10 +30,14 @@ namespace Tosox.UnlockedHideoutLights.Patches
             if (show)
             {
                 // Leave out the trigger, the area can't be interacted with
-                foreach (Transform child in tree.HighlightTransform)
+                var decorations = tree.HighlightTransform;
+                for (var i = 0; i < decorations.childCount; i++)
+                {
+                    var child = decorations.GetChild(i);
                     child.gameObject.SetActive(child.GetComponent<HideoutInteractionTrigger>() == null);
+                }
 
-                tree.HighlightTransform.gameObject.SetActive(true);
+                decorations.gameObject.SetActive(true);
             }
 
             tree.gameObject.SetActive(show);
