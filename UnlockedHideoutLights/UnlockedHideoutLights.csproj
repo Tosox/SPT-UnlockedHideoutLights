@@ -2,27 +2,18 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
     <RootNamespace>Tosox.UnlockedHideoutLights</RootNamespace>
     <AssemblyName>Tosox.UnlockedHideoutLights</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AssemblyTitle>$(Product)</AssemblyTitle>
-    <BepInExPluginGuid>de.tosox.unlockedhideoutlights</BepInExPluginGuid>
-    <RestoreAdditionalProjectSources>
-      https://api.nuget.org/v3/index.json;
-      https://nuget.bepinex.dev/v3/index.json
-    </RestoreAdditionalProjectSources>
+    <RestoreAdditionalProjectSources>https://nuget.sp-tushonka.com/v3/index.json</RestoreAdditionalProjectSources>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
-    <PackageReference Include="BepInEx.Core" Version="5.*" />
-    <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
-    <PackageReference Include="UnityEngine.Modules" Version="2022.3.43" IncludeAssets="compile" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Assembly-CSharp" HintPath="..\References\Assembly-CSharp.dll" Private="false" />
-    <Reference Include="Sirenix.Serialization" HintPath="..\References\Sirenix.Serialization.dll" Private="false" />
-    <Reference Include="spt-reflection" HintPath="..\References\spt-reflection.dll" Private="false" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="0.16.9.5-40743.2" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="4.1.6" IncludeAssets="compile" PrivateAssets="all" />
   </ItemGroup>
 </Project>
