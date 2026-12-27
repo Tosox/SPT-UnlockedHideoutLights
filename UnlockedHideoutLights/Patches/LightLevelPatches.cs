@@ -1,7 +1,7 @@
 using EFT.Hideout;
 using EFT.Utilities;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 
 namespace Tosox.UnlockedHideoutLights.Patches
@@ -17,8 +17,9 @@ namespace Tosox.UnlockedHideoutLights.Patches
             ELightingLevel.HalloweenLights
         ];
 
-        internal static void UnlockAll(HideoutController controller, HideoutScreenOverlay overlay)
+        internal static void UnlockAll(HideoutController controller)
         {
+            var overlay = controller._hideoutScreenOverlay;
             foreach (var level in Unlockable)
             {
                 controller.AddNewLightingLevel(level, false);
@@ -39,9 +40,9 @@ namespace Tosox.UnlockedHideoutLights.Patches
         }
 
         [PatchPostfix]
-        public static void Postfix(HideoutController __instance, HideoutScreenOverlay ____hideoutScreenOverlay)
+        public static void Postfix(HideoutController __instance)
         {
-            LightLevels.UnlockAll(__instance, ____hideoutScreenOverlay);
+            LightLevels.UnlockAll(__instance);
         }
     }
 
@@ -53,9 +54,9 @@ namespace Tosox.UnlockedHideoutLights.Patches
         }
 
         [PatchPostfix]
-        public static void Postfix(HideoutController __instance, HideoutScreenOverlay ____hideoutScreenOverlay)
+        public static void Postfix(HideoutController __instance)
         {
-            LightLevels.UnlockAll(__instance, ____hideoutScreenOverlay);
+            LightLevels.UnlockAll(__instance);
         }
     }
 }

@@ -1,32 +1,21 @@
 using BepInEx;
-using SPT.Reflection.Patching;
+using BepInEx.Unity.IL2CPP;
 using Tosox.UnlockedHideoutLights.Patches;
 
 namespace Tosox.UnlockedHideoutLights
 {
     [BepInPlugin(ModInfo.ModGuid, ModInfo.Name, ModInfo.Version)]
-    public class Plugin : BaseUnityPlugin
+    [BepInDependency("com.sptushonka.core", "~5.0.0")]
+    public class Plugin : BasePlugin
     {
-        private readonly ModulePatch[] _patches =
-        [
-            new InitHideoutAreasPatch(),
-            new RefreshLightLevelsPatch(),
-            new ChristmasDecorationsPatch(),
-            new AmbianceEnergyPatch()
-        ];
-
-        internal void Awake()
+        public override void Load()
         {
-            foreach (var patch in _patches)
-                patch.Enable();
+            new InitHideoutAreasPatch().Enable();
+            new RefreshLightLevelsPatch().Enable();
+            new ChristmasDecorationsPatch().Enable();
+            new AmbianceEnergyPatch().Enable();
 
-            Logger.LogInfo("Plugin loaded successfully");
-        }
-
-        internal void OnDestroy()
-        {
-            foreach (var patch in _patches)
-                patch.Disable();
+            Log.LogInfo("Plugin loaded successfully");
         }
     }
 }
