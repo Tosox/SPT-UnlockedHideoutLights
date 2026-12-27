@@ -8,11 +8,12 @@ namespace Tosox.UnlockedHideoutLights
     public class Plugin : BaseUnityPlugin
     {
         private readonly ModulePatch[] _patches =
-        {
+        [
             new InitHideoutAreasPatch(),
             new RefreshLightLevelsPatch(),
+            new ChristmasDecorationsPatch(),
             new AmbianceEnergyPatch()
-        };
+        ];
 
         internal void Awake()
         {

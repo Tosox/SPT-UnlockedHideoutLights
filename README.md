@@ -9,7 +9,8 @@
 
 ## ✨ Features
 
-* Candles, light bulbs and fluorescent lamps are always selectable, even at Illumination level 0
+* Candles, light bulbs and fluorescent lamps are always selectable
+* Christmas and Halloween lights can be used all year
 * Lights stay on without a running or built generator
 
 ## 📁 Installation
